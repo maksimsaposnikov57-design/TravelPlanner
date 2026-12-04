@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</p>
+            <h1>Travel Planner</h1>
+            <p class="subtitle">Спланируй своё идеальное путешествие!</p>
+        </header>
+
+        <section class="card">
+            <h2>Параметры поездки</h2>
+
+            <div class="form-grid">
+                <label>Направление
+                    <select id="destination">
+                        <option value="Алматы">Алматы</option>
+                        <option value="Астана">Астана</option>
+                        <option value="Бурабай">Бурабай</option>
+                        <option value="Туркестан">Туркестан</option>
+                    </select>
+                </label>
+
+                <label>Количество дней
+                    <input type="number" id="days" min="1" max="30" value="5">
+                </label>
+
+                <label>Количество человек
+                    <input type="number" id="people" min="1" max="20" value="2">
+                </label>
+
+                <label>Тип отдыха
+                    <select id="comfort">
+                        <option value="economy">Эконом</option>
+                        <option value="comfort" selected>Комфорт</option>
+                        <option value="luxury">Люкс</option>
+                    </select>
+                </label>
+
+                <label>Ваш бюджет (₸)
+                    <input type="number" id="budget" min="0" step="1000" value="250000">
+                </label>
+
+                <label>Тема оформления
+                    <select id="theme">
+                        <option value="light">Светлая</option>
+                        <option value="dark">Тёмная</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="budget-line">
+                <p>Ваш бюджет: <strong><span id="budgetValue">250 000</span> ₸</strong></p>
+                <p class="estimate">Предварительная стоимость: <strong id="liveEstimate">270 000 ₸</strong></p>
+            </div>
+
+            <div class="progress-container" aria-label="Использование бюджета">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText" class="progress-text">Использовано 108% бюджета</p>
+
+            <div class="buttons">
+                <button id="calculateBtn" class="primary-btn">Рассчитать путешествие</button>
+                <button id="resetBtn" class="secondary-btn">Сбросить</button>
+            </div>
+        </section>
+
+        <section class="card info-card">
+            <h2>О направлении</h2>
+            <div id="destinationInfo">
+                Здесь появится информация о выбранном направлении.
+            </div>
+        </section>
+
+        <section class="card result-card">
+            <h2>Результат расчёта</h2>
+            <div id="result">
+                <p>Выберите параметры путешествия и нажмите «Рассчитать».</p>
+            </div>
+        </section>
+
+        <footer>Travel Planner · Планируйте путешествия с умом</footer>
+    </main>
+</body>
+</html>
